@@ -17863,6 +17863,12 @@ void draw_setup_wizard_modal(LauncherModel* m, const LauncherTheme& th) {
                               "Disc image (.cue .bin .img .iso .car .chd)",
                               kPsxDiscNote);
         ImGui::PushTextWrapPos(wrap_x);
+    } else if (plat == SETUP_PLAT_PSX && m->rom_present &&
+               strcmp(m->rom_size, "--") != 0 &&
+               !(m->profile && m->profile->verify.mode == 1 &&
+                 (m->verify.verdict == 0 || m->verify.verdict == 3))) {
+        /* The note says what to pick. With a disc accepted it only pushes
+         * Generate & rebuild off the window: a lone .bin adds two warnings. */
     } else if (plat == SETUP_PLAT_PSX) {
         /* Keep the note as one wrapped TextColored block — SameLine +
          * TextLinkOpenURL after a wrapped line leaves a huge empty gap in
